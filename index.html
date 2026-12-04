@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FaceLab — Facial Analysis</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<div class="noise"></div>
+<header class="top"><a class="brand" href="#"><span class="logo">F</span> FACELAB <small>VISION / 01</small></a><div class="status"><i></i> LOCAL ANALYSIS MODE</div></header>
+<main>
+<section class="hero"><p class="eyebrow">PERSONAL VISUAL ANALYTICS</p><h1>See your face<br><em>in a new dimension.</em></h1><p class="sub">A playful facial-landmark and style report. No objective attractiveness verdicts, no identity matching.</p></section>
+<section class="workspace">
+<div class="panel upload">
+<div class="panel-head"><span>01 / INPUT</span><span class="muted">CAMERA OR IMAGE</span></div>
+<div class="preview" id="preview"><div class="target"><span></span><span></span><span></span><span></span></div><div class="placeholder"><div class="faceicon">◎</div><strong>Your scan starts here</strong><p>Use a front-facing, well-lit photo</p></div><video id="video" autoplay muted playsinline hidden></video><img id="photo" alt="Selected portrait" hidden><canvas id="overlay"></canvas></div>
+<div class="controls"><label class="btn primary" for="file">Upload photo</label><input id="file" type="file" accept="image/*" hidden><button id="camera" class="btn">Use camera</button><button id="stop" class="btn subtle" disabled>Stop</button></div>
+<p class="hint">Image is processed in your browser. Camera permission is requested only after you tap Use camera.</p>
+</div>
+<div class="panel report">
+<div class="panel-head"><span>02 / REPORT</span><span class="pill" id="scanState">WAITING</span></div>
+<div class="score"><div class="score-ring"><span id="score">—</span><small>INDEX</small></div><div><h2 id="reportTitle">Awaiting scan</h2><p id="reportDesc">Upload or capture a photo to detect facial landmarks and generate a descriptive report.</p></div></div>
+<div class="metrics"><div class="metric"><span>LANDMARKS</span><b id="landmarks">—</b><small>detected points</small></div><div class="metric"><span>POSE</span><b id="pose">—</b><small>image quality estimate</small></div><div class="metric"><span>SYMMETRY</span><b id="symmetry">—</b><small>rough visual proxy</small></div></div>
+<div class="bars" id="bars"><div class="barrow"><span>Framing</span><div class="track"><i style="width:0%"></i></div><b>—</b></div><div class="barrow"><span>Lighting</span><div class="track"><i style="width:0%"></i></div><b>—</b></div><div class="barrow"><span>Landmark confidence</span><div class="track"><i style="width:0%"></i></div><b>—</b></div></div>
+<div class="note"><strong>Interpretation</strong><p id="interpretation">This tool reports technical image/landmark observations, not a scientifically valid PSL score or a measure of your worth or attractiveness.</p></div>
+</div>
+</section>
+<section class="panel lower"><div class="panel-head"><span>03 / STYLE & LOOKALIKE</span><span class="muted">NON-IDENTIFYING</span></div><div class="lookgrid"><div class="look-card"><div class="abstract">✦</div><h3>Style archetype</h3><p id="archetype">Waiting for scan</p><small>Based on image presentation and framing—not identity.</small></div><div class="look-card"><div class="abstract">⌁</div><h3>Lookalike mode</h3><p>Celebrity face matching is not enabled.</p><small>Instead, try a style moodboard: editorial, classic, sporty, or relaxed.</small><div class="chips"><button data-style="Editorial">Editorial</button><button data-style="Classic">Classic</button><button data-style="Sporty">Sporty</button><button data-style="Relaxed">Relaxed</button></div><div id="styleResult" class="style-result"></div></div><div class="look-card"><div class="abstract">◈</div><h3>Photo tips</h3><p>Neutral expression, camera at eye level, even light.</p><small>Retake if face is cropped, angled, shadowed, or blurred.</small></div></div></section>
+
+<section class="panel lower comparison" id="comparisons">
+<div class="panel-head"><span>04 / REFERENCE COMPARISON</span><span class="muted">STYLE INSPIRATION · NOT ID MATCHING</span></div>
+<p class="compare-intro">Explore grooming, hair, expression and presentation references. This demo does not calculate resemblance percentages or identify people from a face scan.</p>
+<div class="reference-grid">
+<article class="reference"><div class="ref-art marlon">M</div><div class="ref-meta"><span>REFERENCE 01</span><h3>Marlon</h3><p>Classic editorial · defined styling · clean portrait framing</p><button data-ref="Marlon">Compare style</button></div></article>
+<article class="reference"><div class="ref-art clark">CK</div><div class="ref-meta"><span>REFERENCE 02</span><h3>Clark Kent <small>Smallville</small></h3><p>Natural hair · understated · approachable leading-man styling</p><button data-ref="Clark Kent (Smallville)">Compare style</button></div></article>
+<article class="reference"><div class="ref-art chico">CL</div><div class="ref-meta"><span>REFERENCE 03</span><h3>Chico Lachowski</h3><p>Runway-inspired · textured hair · relaxed fashion presentation</p><button data-ref="Chico Lachowski">Compare style</button></div></article>
+<article class="reference"><div class="ref-art clav">C</div><div class="ref-meta"><span>REFERENCE 04</span><h3>Clavicular</h3><p>Online creator aesthetic · sharp contrast · contemporary styling</p><button data-ref="Clavicular">Compare style</button></div></article>
+<article class="reference"><div class="ref-art jynx">J</div><div class="ref-meta"><span>REFERENCE 05</span><h3>Jynxzi</h3><p>Streamer look · expressive presentation · casual grooming cues</p><button data-ref="Jynxzi">Compare style</button></div></article>
+</div><div id="referenceResult" class="reference-result" aria-live="polite">Choose a reference to view its style notes.</div>
+</section>
+
+<footer><span>FACELAB / DEMO BUILD</span><span>Not medical, scientific, or attractiveness assessment.</span></footer>
+</main>
+<div class="toast" id="toast"></div>
+</body></html>
